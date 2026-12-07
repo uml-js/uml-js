@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 
 import UmlModdle from '../lib/moddle/index.js';
 
-import MessageLayouter from '../lib/sequence/modeling/MessageLayouter.js';
+import MessageLayouter, { getEndX } from '../lib/sequence/modeling/MessageLayouter.js';
 
 import { GUARD_HEIGHT, GUARD_TOP, MESSAGE_MARGIN } from '../lib/sequence/util/ElementUtil.js';
 
@@ -85,6 +85,77 @@ describe('sequence/modeling - MessageLayouter', function() {
     ]);
 
     expect(layout._belowGuards(message('m'), 110, 50, 250)).toBe(100 + inner - 10 + inner);
+  });
+
+  describe('activation bars', function() {
+
+    function lifeline(x, bars = []) {
+      const shape = { x, y: 0, width: 100, height: 600, businessObject: moddle.create('uml:Lifeline'), children: [] };
+
+      bars.forEach(([ y, height ]) => {
+        shape.children.push({
+          x: x + 44, y, width: 12, height,
+          businessObject: moddle.create('uml:BehaviorExecutionSpecification'),
+          parent: shape
+        });
+      });
+
+      return shape;
+    }
+
+    function connection(source, target, waypoints) {
+      return { ...message('m'), source, target, waypoints };
+    }
+
+
+    it('should end at the dashed line where no bar covers the height', function() {
+      const shape = lifeline(0, [ [ 100, 50 ] ]);
+
+      expect(getEndX(shape, 200, 500)).toBe(50);
+    });
+
+    it('should end at the side of a bar facing the other end', function() {
+      const shape = lifeline(0, [ [ 100, 50 ] ]);
+
+      expect(getEndX(shape, 120, 500)).toBe(56);
+      expect(getEndX(shape, 120, -500)).toBe(44);
+    });
+
+    it('should end at a bar covering the height at its start or finish', function() {
+      const shape = lifeline(0, [ [ 100, 50 ] ]);
+
+      expect(getEndX(shape, 100, 500)).toBe(56);
+      expect(getEndX(shape, 150, 500)).toBe(56);
+    });
+
+    it('should end at a bar also when attached to the lifeline', function() {
+      const left = lifeline(0, [ [ 100, 100 ] ]);
+      const right = lifeline(300, [ [ 120, 50 ] ]);
+
+      const waypoints = layouter([]).layoutConnection(connection(left, right, [ { x: 50, y: 130 }, { x: 350, y: 130 } ]));
+
+      expect(waypoints).toEqual([ { x: 56, y: 130 }, { x: 344, y: 130 } ]);
+    });
+
+    it('should end at a bar when attached to the bar', function() {
+      const left = lifeline(0, [ [ 100, 100 ] ]);
+      const right = lifeline(300);
+
+      const waypoints = layouter([]).layoutConnection(connection(right, left.children[0], [ { x: 350, y: 130 }, { x: 50, y: 130 } ]));
+
+      expect(waypoints).toEqual([ { x: 350, y: 130 }, { x: 56, y: 130 } ]);
+    });
+
+    it('should start and end a self message at the right side of a bar, keeping its width', function() {
+      const shape = lifeline(0, [ [ 100, 100 ] ]);
+
+      const waypoints = layouter([]).layoutConnection(connection(shape, shape, [
+        { x: 50, y: 120 }, { x: 90, y: 120 }, { x: 90, y: 140 }, { x: 50, y: 140 }
+      ]));
+
+      expect(waypoints).toEqual([ { x: 56, y: 120 }, { x: 90, y: 120 }, { x: 90, y: 140 }, { x: 56, y: 140 } ]);
+    });
+
   });
 
 });
