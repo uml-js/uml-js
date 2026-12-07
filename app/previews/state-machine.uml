@@ -29,7 +29,7 @@
           <trigger xmi:id="t2_trigger" name="start"/>
         </transition>
         <transition xmi:id="t4" source="Running" target="Idle">
-          <trigger xmi:id="t4_trigger" name="pause"/>
+          <trigger xmi:id="t4_trigger" name="reset"/>
         </transition>
         <transition xmi:id="t3" source="Running" target="final">
           <trigger xmi:id="t3_trigger" name="stop"/>
@@ -74,7 +74,7 @@
       <waypoint x="250" y="100"/>
       <waypoint x="180" y="100"/>
       <ownedElement xmi:type="umldi:UMLLabel" xmi:id="t4_label" modelElement="t4">
-        <bounds x="197" y="104" width="34" height="15"/>
+        <bounds x="199" y="104" width="30" height="15"/>
       </ownedElement>
     </ownedElement>
     <ownedElement xmi:type="umldi:UMLEdge" xmi:id="t3_di" modelElement="t3" source="Running_di" target="final_di">

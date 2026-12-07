@@ -4,13 +4,16 @@
     <packagedElement xmi:type="uml:Class" xmi:id="Shape" name="Shape" isAbstract="true">
       <ownedAttribute xmi:id="Shape_x" name="x" visibility="private" type="Real"/>
       <ownedAttribute xmi:id="Shape_y" name="y" visibility="private" type="Real"/>
-      <ownedOperation xmi:id="Shape_area" name="area" visibility="public">
+      <ownedOperation xmi:id="Shape_area" name="area" visibility="public" isAbstract="true">
         <ownedParameter xmi:id="Shape_area_result" type="Real" direction="return"/>
       </ownedOperation>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="Circle" name="Circle">
       <generalization xmi:id="g1" general="Shape"/>
       <ownedAttribute xmi:id="Circle_r" name="r" visibility="private" type="Real"/>
+      <ownedOperation xmi:id="Circle_area" name="area" visibility="public">
+        <ownedParameter xmi:id="Circle_area_result" type="Real" direction="return"/>
+      </ownedOperation>
     </packagedElement>
     <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Real" name="Real"/>
   </uml:Model>
@@ -19,7 +22,7 @@
       <bounds x="40" y="30" width="160" height="100"/>
     </ownedElement>
     <ownedElement xmi:type="umldi:UMLClassifierShape" xmi:id="Circle_di" modelElement="Circle">
-      <bounds x="260" y="30" width="160" height="68"/>
+      <bounds x="260" y="30" width="160" height="84"/>
     </ownedElement>
     <ownedElement xmi:type="umldi:UMLEdge" xmi:id="g1_di" source="Circle_di" target="Shape_di" modelElement="g1">
       <waypoint x="260" y="64"/>

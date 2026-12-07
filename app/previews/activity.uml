@@ -14,7 +14,11 @@
           <body>ok</body>
         </guard>
       </edge>
-      <edge xmi:type="uml:ControlFlow" xmi:id="f4" source="d" target="e"/>
+      <edge xmi:type="uml:ControlFlow" xmi:id="f4" source="d" target="e">
+        <guard xmi:type="uml:OpaqueExpression" xmi:id="g4">
+          <body>else</body>
+        </guard>
+      </edge>
       <edge xmi:type="uml:ControlFlow" xmi:id="f5" source="y" target="e"/>
     </packagedElement>
   </uml:Model>
@@ -29,7 +33,9 @@
     <ownedElement xmi:type="umldi:UMLEdge" xmi:id="f3_di" modelElement="f3" source="d_di" target="y_di"><waypoint x="228" y="42"/><waypoint x="228" y="25"/><waypoint x="290" y="25"/>
       <ownedElement xmi:type="umldi:UMLLabel" xmi:id="f3_label" modelElement="f3"><bounds x="240" y="6" width="30" height="15"/></ownedElement>
     </ownedElement>
-    <ownedElement xmi:type="umldi:UMLEdge" xmi:id="f4_di" modelElement="f4" source="d_di" target="e_di"><waypoint x="228" y="78"/><waypoint x="228" y="100"/><waypoint x="435" y="100"/><waypoint x="435" y="75"/></ownedElement>
+    <ownedElement xmi:type="umldi:UMLEdge" xmi:id="f4_di" modelElement="f4" source="d_di" target="e_di"><waypoint x="228" y="78"/><waypoint x="228" y="100"/><waypoint x="435" y="100"/><waypoint x="435" y="75"/>
+      <ownedElement xmi:type="umldi:UMLLabel" xmi:id="f4_label" modelElement="f4"><bounds x="300" y="102" width="40" height="15"/></ownedElement>
+    </ownedElement>
     <ownedElement xmi:type="umldi:UMLEdge" xmi:id="f5_di" modelElement="f5" source="y_di" target="e_di"><waypoint x="380" y="25"/><waypoint x="435" y="25"/><waypoint x="435" y="45"/></ownedElement>
   </umldi:UMLActivityDiagram>
 </xmi:XMI>

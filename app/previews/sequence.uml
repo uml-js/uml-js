@@ -9,7 +9,7 @@
       <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="m2_s" covered="S" message="m2"/>
       <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="m2_r" covered="C" message="m2"/>
       <message xmi:id="m1" name="order()" sendEvent="m1_s" receiveEvent="m1_r"/>
-      <message xmi:id="m2" name="confirmation" messageSort="reply" sendEvent="m2_s" receiveEvent="m2_r"/>
+      <message xmi:id="m2" name="order(): confirmation" messageSort="reply" sendEvent="m2_s" receiveEvent="m2_r"/>
     </packagedElement>
   </uml:Model>
   <umldi:UMLInteractionDiagram xmi:id="d" name="Order" modelElement="i" kind="sequence">
@@ -30,7 +30,7 @@
       <waypoint x="290" y="140"/>
       <waypoint x="90" y="140"/>
       <ownedElement xmi:type="umldi:UMLLabel" xmi:id="m2_label" modelElement="m2">
-        <bounds x="155" y="120" width="70" height="15"/>
+        <bounds x="135" y="120" width="110" height="15"/>
       </ownedElement>
     </ownedElement>
   </umldi:UMLInteractionDiagram>
