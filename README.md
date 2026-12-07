@@ -4,7 +4,7 @@ A web-based modeler for UML diagrams with math support via [MathJax](https://www
 diagram layout as **UML DI** in the same file, so that a `.uml` file holds both the model
 and its diagrams.
 
-Try it at https://uml-js.github.io/uml-js/.
+Try it at https://uml-js.github.io/.
 
 
 ## Supported diagram types
