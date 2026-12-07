@@ -358,10 +358,36 @@ function focusCanvas() {
 function center() {
   const diagram = shown().getActiveViewer();
 
-  if (diagram) {
-    diagram.get('canvas').zoom('fit-viewport', 'auto');
+  if (!diagram) {
+    return;
   }
+
+  const canvas = diagram.get('canvas');
+  const { inner, outer } = canvas.viewbox();
+
+  // empty diagrams as diagram-js fits them
+  if (!inner.width || !inner.height) {
+    canvas.zoom('fit-viewport', 'auto');
+
+    return;
+  }
+
+  // scaled to fill the space, also up, which diagram-js does not (fit-viewport)
+  const scale = Math.min(
+    (outer.width - 2 * CENTER_PADDING) / inner.width,
+    (outer.height - 2 * CENTER_PADDING) / inner.height
+  );
+
+  canvas.viewbox({
+    x: inner.x + inner.width / 2 - outer.width / scale / 2,
+    y: inner.y + inner.height / 2 - outer.height / scale / 2,
+    width: outer.width / scale,
+    height: outer.height / scale
+  });
 }
+
+// space around the diagram when centered, in pixels on screen
+const CENTER_PADDING = 20;
 
 
 // locking //////////

@@ -51,6 +51,12 @@ describe('sequence/modeling - MessageLayouter', function() {
     expect(layout._belowGuards(message(), 100, 50, 250)).toBe(100 + BELOW_GUARD + MESSAGE_MARGIN);
   });
 
+  it('should move a self message below a guard by a margin, its name being beside it', function() {
+    const layout = layouter([ operand({ x: 0, y: 100, width: 400, height: 200 }, 'x > 0') ]);
+
+    expect(layout._belowGuards(message('m'), 110, 50, 50, false)).toBe(100 + BELOW_GUARD + MESSAGE_MARGIN);
+  });
+
   it('should keep messages clear of guards where they are', function() {
     const layout = layouter([ operand({ x: 0, y: 100, width: 400, height: 200 }, 'x > 0') ]);
 
