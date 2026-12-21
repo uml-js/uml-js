@@ -46,6 +46,25 @@ classifier, named after both, e.g. *Composition: Bank owns Account*. *Reverse di
 generalizations, interface realizations and dependencies, where the reversed relationship is
 allowed, and moves the diamond of aggregations and compositions to the other classifier.
 
+Class diagrams are views of the model: a classifier or relationship may be shown in several of
+them. Removing it from a diagram keeps it in the model while another diagram shows it; one shown
+nowhere is deleted, a classifier along with its relationships. *Show classifier* in the palette
+places any classifier of the model, e.g. one shown in another diagram, and *Show related
+classifier* in the context pad places one the classifier has relationships with beside it; the
+relationships with the classifiers shown are drawn along.
+
+*Collapse* in the replace menu of a classifier shows its name only, its compartments of members
+suppressed (UML 2.5.1, 9.2.4); *Expand* shows all members again. This changes the box in the
+diagram shown only, so a classifier may be collapsed in one diagram and expanded in another. Boxes
+as high as their name are collapsed, also in files written by other tools. Collapsed boxes have a
+drill-down button opening the detail diagram of the classifier, created on the first drill-down:
+a class diagram of the classifier with the details that diagrams showing it collapsed leave out,
+the classifier expanded, the classifiers it has relationships with, collapsed, and those
+relationships. Unlike collapsed subprocesses in bpmn-js, the classifier is not part of that
+diagram, which is just another view of it. Detail diagrams add new classifiers to the package of their
+classifier; removing the classifier's box from one makes it an ordinary class diagram of that
+package, and the next drill-down creates a new detail diagram. Changing members or the kind of a classifier updates its boxes in all class diagrams.
+
 Association ends may be qualified (UML 2.5.1, 11.5.4): their qualifiers are shown in a box
 attached to the classifier at the end, and the multiplicity at the other end counts the instances
 per value of the qualifiers. *Add qualifier at …* in the replace menu adds a box and opens it for
@@ -131,7 +150,7 @@ The viewer has no palette, context pad or editing, but diagrams can be panned an
 the drill-down buttons of e.g. submachine states and call behavior actions open the diagrams
 they refer to.
 
-Deleting a view with `modeler.deleteView(view)` removes its diagram. The model elements it shows are kept, with one exception: a state machine or activity that was shown by the diagram is left out when saving if by then nothing else refers to it or to anything it contains, since it could otherwise neither be seen nor reached. It stays in the model until then, so that undoing any change restores a consistent model and a saved file has no dangling references.
+Deleting a view with `modeler.deleteView(view)` removes its diagram. Deleting a class diagram removes the classifiers and relationships it shows that no other diagram shows from the model, as removing them from the diagram does. Other model elements it shows are kept, with one exception: a state machine or activity that was shown by the diagram is left out when saving if by then nothing else refers to it or to anything it contains, since it could otherwise neither be seen nor reached. It stays in the model until then, so that undoing any change restores a consistent model and a saved file has no dangling references.
 
 
 ## Development
