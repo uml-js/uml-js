@@ -372,10 +372,12 @@ function center() {
     return;
   }
 
-  // scaled to fill the space, also up, which diagram-js does not (fit-viewport)
+  // scaled to fill the space, also up, which diagram-js does not (fit-viewport),
+  // but small diagrams, e.g. of a single element, at most to twice their size
   const scale = Math.min(
     (outer.width - 2 * CENTER_PADDING) / inner.width,
-    (outer.height - 2 * CENTER_PADDING) / inner.height
+    (outer.height - 2 * CENTER_PADDING) / inner.height,
+    MAX_CENTER_SCALE
   );
 
   canvas.viewbox({
@@ -388,6 +390,9 @@ function center() {
 
 // space around the diagram when centered, in pixels on screen
 const CENTER_PADDING = 20;
+
+// how far centering scales diagrams up
+const MAX_CENTER_SCALE = 2;
 
 
 // locking //////////
